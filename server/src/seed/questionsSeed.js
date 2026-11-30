@@ -1,0 +1,346 @@
+/**
+ * Ngân hàng câu hỏi mẫu đa dạng:
+ * - Đủ 3 mức độ khó: easy, medium, hard
+ * - Đủ 2 loại câu hỏi: single (1 đáp án đúng) và multiple (nhiều đáp án đúng)
+ */
+const buildOpts = (items) =>
+  items.map(([text, isCorrect], idx) => ({
+    optionId: String.fromCharCode(65 + idx),
+    text,
+    isCorrect: Boolean(isCorrect),
+  }));
+
+export const DEMO_QUESTIONS = [
+  // ================= MÔN 1: LẬP TRÌNH WEB FULL-STACK (web) =================
+  {
+    subjectKey: 'web',
+    difficulty: 'easy',
+    type: 'single',
+    content: 'Thẻ HTML5 ngữ nghĩa nào dùng để bao bọc nội dung chính duy nhất của trang web?',
+    options: buildOpts([
+      ['<main>', true],
+      ['<section>', false],
+      ['<div id="content">', false],
+      ['<aside>', false],
+    ]),
+    explanation: 'Thẻ <main> biểu diễn phần nội dung trung tâm và duy nhất của tài liệu HTML5.',
+  },
+  {
+    subjectKey: 'web',
+    difficulty: 'easy',
+    type: 'single',
+    content: 'Trong chuẩn RESTful API, phương thức HTTP nào phù hợp nhất để tạo mới một tài nguyên?',
+    options: buildOpts([
+      ['GET', false],
+      ['POST', true],
+      ['DELETE', false],
+      ['HEAD', false],
+    ]),
+    explanation: 'POST dùng để gửi dữ liệu tạo mới tài nguyên trên server và thường trả mã 201 Created.',
+  },
+  {
+    subjectKey: 'web',
+    difficulty: 'easy',
+    type: 'single',
+    content: 'Trong React Router v6, component nào dùng để hiển thị route con bên trong route cha (nested routes)?',
+    options: buildOpts([
+      ['<Switch />', false],
+      ['<Outlet />', true],
+      ['<Portal />', false],
+      ['<Slot />', false],
+    ]),
+    explanation: '<Outlet /> đóng vai trò vị trí kết xuất các route con lồng bên trong layout cha.',
+  },
+  {
+    subjectKey: 'web',
+    difficulty: 'easy',
+    type: 'single',
+    content: 'Mã trạng thái HTTP 403 Forbidden mang ý nghĩa nào sau đây?',
+    options: buildOpts([
+      ['Chưa gửi kèm thông tin đăng nhập', false],
+      ['Đã xác thực nhưng không đủ quyền truy cập tài nguyên', true],
+      ['Đường dẫn API không tồn tại trên máy chủ', false],
+      ['Dữ liệu đầu vào bị thiếu trường bắt buộc', false],
+    ]),
+    explanation: '401 là chưa xác thực, còn 403 là đã biết danh tính nhưng vai trò không được phép.',
+  },
+  {
+    subjectKey: 'web',
+    difficulty: 'medium',
+    type: 'single',
+    content: 'Trong Redux Toolkit, hàm nào tự động sinh ra cả action creators và action types từ các hàm reducer?',
+    options: buildOpts([
+      ['createStore', false],
+      ['combineReducers', false],
+      ['createSlice', true],
+      ['applyMiddleware', false],
+    ]),
+    explanation: 'createSlice nhận tên slice, initialState và reducers để sinh sẵn actions và reducer.',
+  },
+  {
+    subjectKey: 'web',
+    difficulty: 'medium',
+    type: 'multiple',
+    content: 'Những phát biểu nào sau đây ĐÚNG về việc bảo mật hệ thống thi trắc nghiệm trực tuyến? (Chọn nhiều đáp án)',
+    options: buildOpts([
+      ['API lấy đề khi đang thi tuyệt đối không trả về trường isCorrect', true],
+      ['Đồng hồ đếm ngược phải đối chiếu mốc thời gian bắt đầu lưu ở Server', true],
+      ['Có thể tính điểm ở trình duyệt rồi gửi số điểm lên Server lưu', false],
+      ['Phân quyền vai trò phải kiểm tra bằng Middleware trên Server', true],
+    ]),
+    explanation: 'Điểm số bắt buộc tính tại Server, ẩn đáp án trước khi nộp và kiểm tra RBAC ở API.',
+  },
+  {
+    subjectKey: 'web',
+    difficulty: 'medium',
+    type: 'single',
+    content: 'Khi dùng setInterval hoặc addEventListener trong useEffect, ta cần trả về hàm cleanup để làm gì?',
+    options: buildOpts([
+      ['Tăng tốc độ tải file CSS lần đầu', false],
+      ['Giải phóng bộ nhớ và tránh rò rỉ sự kiện khi component unmount', true],
+      ['Tự động lưu dữ liệu vào cơ sở dữ liệu MongoDB', false],
+      ['Thay thế hoàn toàn nhu cầu sử dụng useState', false],
+    ]),
+    explanation: 'Cleanup function dọn dẹp timer/listener cũ trước khi effect chạy lại hoặc khi unmount.',
+  },
+  {
+    subjectKey: 'web',
+    difficulty: 'medium',
+    type: 'single',
+    content: 'Thuộc tính key trong danh sách phần tử React nên chọn giá trị nào để tối ưu Reconciliation?',
+    options: buildOpts([
+      ['Math.random() ở mỗi lần render', false],
+      ['Định danh duy nhất và ổn định của dữ liệu như item._id', true],
+      ['Thời gian Date.now() hiện tại', false],
+      ['Luôn luôn dùng chuỗi cố định "item"', false],
+    ]),
+    explanation: 'Key ổn định theo ID dữ liệu giúp React nhận diện đúng phần tử thêm/sửa/xóa mà không lệch state.',
+  },
+  {
+    subjectKey: 'web',
+    difficulty: 'hard',
+    type: 'multiple',
+    content: 'Trong Express.js, middleware xử lý lỗi tập trung (Error-handling middleware) có những đặc điểm nào? (Chọn nhiều đáp án)',
+    options: buildOpts([
+      ['Khai báo đủ 4 tham số theo thứ tự (err, req, res, next)', true],
+      ['Được đặt sau các khai báo route để hứng lỗi chuyển qua next(err)', true],
+      ['Chỉ bắt được lỗi cú pháp HTML ở phía trình duyệt', false],
+      ['Giúp chuẩn hóa cấu trúc JSON và mã HTTP trả về khi xảy ra lỗi', true],
+    ]),
+    explanation: 'Express nhận diện error middleware nhờ chữ ký hàm có đủ 4 tham số (err, req, res, next).',
+  },
+  {
+    subjectKey: 'web',
+    difficulty: 'hard',
+    type: 'single',
+    content: 'Vì sao không nên đặt mật khẩu hoặc dữ liệu nhạy cảm vào trong phần Payload của JWT?',
+    options: buildOpts([
+      ['Vì JWT làm tăng kích thước ảnh trên giao diện', false],
+      ['Vì Payload JWT chỉ được mã hóa Base64URL nên ai có token đều giải mã đọc được', true],
+      ['Vì bcrypt không thể chạy chung dự án với jsonwebtoken', false],
+      ['Vì trình duyệt tự động xóa JWT nếu Payload có trên 2 trường', false],
+    ]),
+    explanation: 'JWT được ký (signed) để chống giả mạo chứ không mã hóa ẩn nội dung Payload.',
+  },
+
+  // ================= MÔN 2: CƠ SỞ DỮ LIỆU & NOSQL (db) =================
+  {
+    subjectKey: 'db',
+    difficulty: 'easy',
+    type: 'single',
+    content: 'Toán tử truy vấn nào trong MongoDB dùng để tìm kiếm chuỗi khớp biểu thức chính quy?',
+    options: buildOpts([
+      ['$regex', true],
+      ['$bucket', false],
+      ['$unwind', false],
+      ['$push', false],
+    ]),
+    explanation: '$regex kết hợp $options: "i" thường dùng để tìm kiếm từ khóa không phân biệt hoa thường.',
+  },
+  {
+    subjectKey: 'db',
+    difficulty: 'easy',
+    type: 'single',
+    content: 'Để lọc các bản ghi có trường difficulty nằm trong danh sách ["easy", "medium"], ta dùng toán tử nào?',
+    options: buildOpts([
+      ['$gte', false],
+      ['$in', true],
+      ['$inc', false],
+      ['$lookup', false],
+    ]),
+    explanation: 'Toán tử $in kiểm tra giá trị của trường có thuộc tập phần tử cho trước hay không.',
+  },
+  {
+    subjectKey: 'db',
+    difficulty: 'medium',
+    type: 'single',
+    content: 'Trong Aggregation Pipeline của MongoDB, stage nào dùng để chia dữ liệu điểm số thành từng khoảng phổ điểm?',
+    options: buildOpts([
+      ['$bucket', true],
+      ['$limit', false],
+      ['$out', false],
+      ['$replaceRoot', false],
+    ]),
+    explanation: '$bucket phân nhóm tài liệu dựa trên mảng mốc ranh giới boundaries (ví dụ 0, 2, 4, 6, 8, 9, 10).',
+  },
+  {
+    subjectKey: 'db',
+    difficulty: 'medium',
+    type: 'multiple',
+    content: 'Những stage nào sau đây thường kết hợp để phân trang và nối bảng ngay trong MongoDB Aggregation Pipeline? (Chọn nhiều đáp án)',
+    options: buildOpts([
+      ['$lookup để kết nối sang collection liên quan', true],
+      ['$skip và $limit để cắt trang dữ liệu', true],
+      ['$facet để chạy song song nhánh lấy dữ liệu và nhánh đếm tổng số bản ghi', true],
+      ['$dropDatabase để làm sạch bộ nhớ tạm sau mỗi truy vấn', false],
+    ]),
+    explanation: '$lookup nối dữ liệu, còn $facet kết hợp $skip/$limit và $count giúp phân trang trong 1 truy vấn.',
+  },
+  {
+    subjectKey: 'db',
+    difficulty: 'hard',
+    type: 'single',
+    content: 'Khi thiết kế CSDL MongoDB cho hệ thống thi, vì sao các phương án lựa chọn (options) nên lồng trong Question thay vì tách collection riêng?',
+    options: buildOpts([
+      ['Vì MongoDB cấm tạo quá 3 collection trong một database', false],
+      ['Vì options gắn chặt vòng đời với câu hỏi, kích thước nhỏ và luôn đọc/ghi cùng câu hỏi', true],
+      ['Vì Mongoose không hỗ trợ tham chiếu ObjectId cho phương án', false],
+      ['Vì lồng document sẽ tự động ẩn trường isCorrect khi trả JSON', false],
+    ]),
+    explanation: 'Quan hệ 1-ít (2–6 phương án) phụ thuộc hoàn toàn vào câu hỏi cha rất tối ưu khi nhúng (embed).',
+  },
+  {
+    subjectKey: 'db',
+    difficulty: 'hard',
+    type: 'single',
+    content: 'Stage nào trong Aggregation Pipeline giúp bốc ngẫu nhiên N câu hỏi từ kết quả lọc trước đó?',
+    options: buildOpts([
+      ['$sample', true],
+      ['$sortByCount', false],
+      ['$redact', false],
+      ['$geoNear', false],
+    ]),
+    explanation: '{ $sample: { size: N } } chọn ngẫu nhiên N tài liệu trực tiếp trên MongoDB engine.',
+  },
+
+  // ================= MÔN 3: JAVASCRIPT ES6+ & REACT HOOKS (js) =================
+  {
+    subjectKey: 'js',
+    difficulty: 'easy',
+    type: 'single',
+    content: 'Từ khóa khai báo biến nào trong ES6 không cho phép gán lại tham chiếu biến sau khi khởi tạo?',
+    options: buildOpts([
+      ['var', false],
+      ['let', false],
+      ['const', true],
+      ['function', false],
+    ]),
+    explanation: 'const có phạm vi khối (block scope) và ngăn việc gán lại tham chiếu biến.',
+  },
+  {
+    subjectKey: 'js',
+    difficulty: 'easy',
+    type: 'single',
+    content: 'Cú pháp nào dưới đây cập nhật thêm phần tử mới vào mảng state trong React đúng chuẩn bất biến (immutable)?',
+    options: buildOpts([
+      ['items.push(newItem); setItems(items);', false],
+      ['setItems((prev) => [...prev, newItem]);', true],
+      ['items[items.length] = newItem;', false],
+      ['setItems(items.splice(0, 1));', false],
+    ]),
+    explanation: 'Spread operator [...prev, newItem] tạo mảng tham chiếu mới giúp React nhận biết thay đổi.',
+  },
+  {
+    subjectKey: 'js',
+    difficulty: 'medium',
+    type: 'multiple',
+    content: 'Custom Hook `useDebounce` mang lại lợi ích gì cho ô tìm kiếm ngân hàng câu hỏi? (Chọn nhiều đáp án)',
+    options: buildOpts([
+      ['Trì hoãn việc phát đi truy vấn cho tới khi người dùng ngừng gõ trong khoảng thời gian ngắn', true],
+      ['Giảm đáng kể số lượng request dư thừa gửi liên tục lên REST API', true],
+      ['Tự động mã hóa mật khẩu bằng thuật toán bcrypt ở trình duyệt', false],
+      ['Tách gọn logic hẹn giờ setTimeout + clearTimeout để tái sử dụng ở nhiều trang', true],
+    ]),
+    explanation: 'useDebounce vừa giảm tải API vừa gom logic hẹn giờ vào một custom hook sạch sẽ.',
+  },
+  {
+    subjectKey: 'js',
+    difficulty: 'medium',
+    type: 'single',
+    content: 'Hook `useRef` trong React có đặc tính quan trọng nào khác biệt so với `useState`?',
+    options: buildOpts([
+      ['Thay đổi giá trị ref.current không kích hoạt component render lại', true],
+      ['Dữ liệu trong useRef tự động đồng bộ sang mọi máy tính khác', false],
+      ['Không thể tham chiếu tới phần tử DOM như ô input', false],
+      ['Bắt buộc phải bọc bên trong Redux Provider mới chạy được', false],
+    ]),
+    explanation: 'useRef giữ giá trị xuyên suốt các lần render (hoặc trỏ tới DOM node) mà không gây re-render.',
+  },
+  {
+    subjectKey: 'js',
+    difficulty: 'hard',
+    type: 'single',
+    content: 'Khi nào việc sử dụng `useMemo` thực sự mang lại giá trị rõ ràng trong component React?',
+    options: buildOpts([
+      ['Ghi nhớ kết quả phép tính tổng hợp/lọc mảng phức tạp tránh tính lại ở các lần render không liên quan', true],
+      ['Thay thế hoàn toàn thẻ <form> trong HTML', false],
+      ['Dùng để định nghĩa đường dẫn động trong Express Router', false],
+      ['Bắt buộc bọc mọi chuỗi văn bản tĩnh trong JSX', false],
+    ]),
+    explanation: 'useMemo lưu đệm giá trị tính toán phụ thuộc vào mảng dependencies xác định.',
+  },
+  {
+    subjectKey: 'js',
+    difficulty: 'hard',
+    type: 'multiple',
+    content: 'Những kỹ thuật ES6+ nào được khuyến khích sử dụng khi viết ứng dụng React và Express hiện đại? (Chọn nhiều đáp án)',
+    options: buildOpts([
+      ['Destructuring props và đối tượng cấu hình', true],
+      ['Template literals (`Chuỗi ${biến}`) để ghép đường dẫn động rõ ràng', true],
+      ['async/await kết hợp try/catch khi xử lý bất đồng bộ gọi API', true],
+      ['Khai báo biến toàn cục bằng var để dùng chung giữa mọi file', false],
+    ]),
+    explanation: 'Chuẩn ES6 loại bỏ hoàn toàn var và tận dụng arrow function, destructuring, spread, async/await.',
+  },
+
+  // ================= MÔN 4: BẢO MẬT ỨNG DỤNG WEB (sec) =================
+  {
+    subjectKey: 'sec',
+    difficulty: 'easy',
+    type: 'single',
+    content: 'Thư viện `bcryptjs` sử dụng kỹ thuật "salt" khi băm mật khẩu nhằm mục đích chính là gì?',
+    options: buildOpts([
+      ['Rút ngắn mật khẩu xuống còn 4 ký tự để dễ nhớ', false],
+      ['Chống tấn công bảng cầu vồng (Rainbow Table) ngay cả khi hai người đặt trùng mật khẩu', true],
+      ['Giúp quản trị viên xem lại mật khẩu gốc của sinh viên khi quên', false],
+      ['Tự động nén ảnh đại diện của người dùng', false],
+    ]),
+    explanation: 'Salt ngẫu nhiên tạo ra chuỗi hash khác nhau cho dù hai mật khẩu đầu vào giống hệt nhau.',
+  },
+  {
+    subjectKey: 'sec',
+    difficulty: 'medium',
+    type: 'single',
+    content: 'Nếu chỉ ẩn nút "Xóa đề thi" trên giao diện React mà không gắn middleware kiểm tra quyền ở Express API thì điều gì xảy ra?',
+    options: buildOpts([
+      ['Hệ thống vẫn an toàn tuyệt đối vì người dùng không thấy nút bấm', false],
+      ['Kẻ tấn công vẫn có thể gọi thẳng HTTP DELETE tới API bằng curl/Postman để xóa dữ liệu', true],
+      ['MongoDB sẽ tự động chặn mọi lệnh xóa không xuất phát từ trình duyệt Chrome', false],
+      ['Vite sẽ báo lỗi biên dịch và dừng ứng dụng', false],
+    ]),
+    explanation: 'Ẩn nút ở UI chỉ phục vụ trải nghiệm người dùng; bảo mật thực sự phải kiểm soát tại tầng API.',
+  },
+  {
+    subjectKey: 'sec',
+    difficulty: 'hard',
+    type: 'multiple',
+    content: 'Để ngăn gian lận trong phòng thi trực tuyến, những biện pháp nào sau đây là hiệu quả và khả thi trên trình duyệt? (Chọn nhiều đáp án)',
+    options: buildOpts([
+      ['Lắng nghe sự kiện visibilitychange để cảnh báo và ghi nhận số lần rời tab làm bài', true],
+      ['Trộn ngẫu nhiên thứ tự câu hỏi và phương án riêng cho từng lượt thi ở phía Server', true],
+      ['Từ chối bài nộp tại Server nếu thời điểm gửi vượt quá thời hạn làm bài', true],
+      ['Gửi kèm toàn bộ giải thích đáp án về trình duyệt ngay khi mở đề để hiển thị nhanh hơn', false],
+    ]),
+    explanation: 'Trộn đề phía server, kiểm soát giờ server và giám sát chuyển tab giúp hạn chế tối đa gian lận.',
+  },
+];
